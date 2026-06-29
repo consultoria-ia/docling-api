@@ -1,8 +1,9 @@
 from fastapi import FastAPI, UploadFile, File
-from docling.document_converter import DocumentConverter
+from markitdown import MarkItDown
 import tempfile, os
 
 app = FastAPI()
+md = MarkItDown()
 
 @app.get("/")
 def health():
@@ -15,8 +16,7 @@ async def convert(file: UploadFile = File(...)):
         tmp.write(await file.read())
         tmp_path = tmp.name
     try:
-        result = DocumentConverter().convert(tmp_path)
-        markdown = result.document.export_to_markdown()
-        return {"markdown": markdown, "filename": file.filename}
+        result = md.convert(tmp_path)
+        return {"markdown": result.text_content, "filename": file.filename}
     finally:
         os.unlink(tmp_path)
