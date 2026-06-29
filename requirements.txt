@@ -1,4 +1,6 @@
 fastapi
 uvicorn
-markitdown
 python-multipart
+pypdf
+python-pptx
+python-docx
